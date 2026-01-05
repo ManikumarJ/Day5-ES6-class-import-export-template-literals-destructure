@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ES6+</title>
+</head>
+<body>
+    <script>
+        // ------------------Task 1: let & const------------------
+        // ES5 -> VAR
+        var pi = 3.14;
+        var radius = 5;
+        console.log("AREA :", pi * radius * radius);
+
+        // ES6 -> Let , Const
+        const PI = 3.14;
+        // PI = 3.15; WE CAN'T RE-ASSIGN ->  TypeError: Assignment to constant variable.
+        let R = 5;
+        R = 6; // We can Re-assign
+        console.log(`Area : ${PI * R * R}`);
+
+        //  block scope using Let & const
+        let userName = "Manikumar";
+        if(userName){
+            let greeting = "Hello";
+            const wel = "Welcome To Website";
+            console.log(`${greeting}, ${userName}
+                        ${wel}`);
+        }
+        // console.log(greeting); //  We can't access -> Uncaught ReferenceError: greeting is not defined
+
+         // Identify where var causes a bug and fix it with let.
+         for(var i = 0; i<3 ; i++){
+            setTimeout(()=>{
+                console.log(i);
+            },1000); // var is function-scoped, There is only one i,All timers share it
+        }
+
+         for(let i=0; i<3; i++){
+            setTimeout(()=>{
+                console.log(i);    
+            },1500);
+         }
+
+        // ------------------Task 2: Arrow Function:------------------
+         function add(){
+            let value1 = 10;
+            let value2 = 20;
+            console.log(`Addition : ${value1 + value2}`);
+         }
+         add();
+
+        //  Arrow Function
+        const addition = ()=>{
+            let val1 =  10;
+            let val2 = 20;
+            console.log(`Addition ${val1 + val2}`);
+        }
+        addition();
+        // Write an arrow function with one parameter.
+        const squareValue = (number) => console.log(number * number);
+        squareValue(10);
+
+        // Write an arrow function that returns an object.
+        const UserObj = () =>( 
+        {
+            userName :"Manikumar",
+            age : 23
+        })
+        console.log(UserObj());
+        // Use arrow function inside map()
+        const numbers = [1, 2, 3, 4, 5];
+        const square = numbers.map(num => num * num);
+        console.log(square);
+
+         // ------------------  Task 3: Template Literals------------------
+        //  Print user details using template literals.
+        const userDetails = {
+            Uname : "Manikumar",
+            age : 23,
+            location : "Chennai",
+            email : "manikumar@gmail.com"
+        }
+        console.log(`User Name : ${userDetails.Uname}
+        Age : ${userDetails.age}
+        Email Id : ${userDetails.email}`);
+
+        // Convert old string concatenation to template literal.
+        let greeting1 = "Hello";
+        console.log(greeting1 + ", " + userDetails.Uname); // Old String concat
+        console.log (`${greeting1}, ${userDetails.Uname}`);
+
+        // Create a multiline string using backticks
+        const message = `Welcome to the website
+        This is a multiline message
+        Using template literals`;
+
+        console.log(message);
+
+         // ------------------  Task 4: class Tasks------------------
+        //  Create a Student class with name and age & Create 3 objects from one class
+        class Student {
+            constructor(name, age) {
+                this.name = name;
+                this.age = age;
+            }
+
+            display() {
+                console.log(`Name: ${this.name}, Age: ${this.age}`);
+            }
+            }
+            const student1 = new Student("Mani", 23);
+            const student2 = new Student("Kumar", 22);
+            const student3 = new Student("MK", 20);
+            student1.display();
+            student2.display(); 
+            student3.display();
+            
+        // Create a BankAccount class with deposit and withdraw methods.
+        class BankAccount {
+        constructor(accountHolder, balance) {
+            this.accountHolder = accountHolder;
+            this.balance = balance;
+        }
+
+        deposit(amount) {
+            this.balance += amount;
+            console.log(`${this.accountHolder} deposited ${amount}. Balance: ${this.balance}`);
+        }
+
+        withdraw(amount) {
+            if (amount <= this.balance) {
+            this.balance -= amount;
+            console.log(`Balance: ${this.balance}`);
+            } else {
+            console.log(`${this.accountHolder} has insufficient balance`);
+            }
+        }
+        }
+        const account1 = new BankAccount("Manikumar", 5000);
+        account1.deposit(2000);   
+        account1.withdraw(3000);  
+        account1.withdraw(5000);  
+
+        // ------------------  Destructuring Tasks  ------------------
+
+        // Destructure values from an array
+        const colors = ["Red", "Green", "Blue"];
+        const [firstColor, secondColor, thirdColor] = colors;
+        console.log(firstColor);   
+        console.log(secondColor);  
+        console.log(thirdColor);  
+
+        // Destructure properties from an object & Rename variables while destructuring
+        const user = {
+            name: "Manikumar",
+            age: 23,
+            city: "Chennai"
+        };
+        let { name: studentName, age: studentAge , city  } = user;
+        console.log(studentName); 
+        console.log(studentAge);  
+        console.log(city); 
+
+        // Destructure function parameters
+        function displayUser({ user_name, user_age }) {
+             console.log(`Name: ${user_name}, Age: ${user_age}`);
+        }
+
+        const user_Details = {
+            user_name: "kumar",
+            user_age : 22
+        };
+
+        displayUser(user_Details);
+
+        //  ------------------ Spread Operator Tasks ------------------ 
+        // Copy an array using spread.
+        const number = [1, 2, 3];
+        const copyNumbers = [...number];
+        console.log(copyNumbers);
+
+        // Merge two arrays using spread
+        const arr1 = [1, 2, 3];
+        const arr2 = [4, 5, 6];
+        const merged_Two_Array = [...arr1, ...arr2];
+        console.log(merged_Two_Array);
+
+        // Update an object using spread
+        const users = {
+            name: "Manikumar",
+            age: 23,
+            city: "Chennai"
+        };
+        const updatedUser = {
+            ...users,
+            age: 24,
+            role: "Full stack developer"
+        };
+        console.log(updatedUser);
+
+        // Pass array values into a function using spread
+        function add(a, b, c) {
+            return a + b + c;
+        }
+        const values = [100, 200, 300];
+        console.log(add(...values));
+
+        //  ------------------ Rest Operator Tasks ------------------ 
+        // Create a function that accepts unlimited arguments
+        function addNum(...nums) {
+            let sum = 0;
+            for (let n of nums) {
+                sum += n;
+            }
+            return sum;
+            }
+        console.log(addNum(1, 2, 3, 4));
+
+        // Use rest parameter with reduce
+        const total = (...values) => {
+            return values.reduce((sum, val) => sum + val, 0);
+        };
+        console.log(total(5, 10, 15));
+
+        // Combine rest with destructuring
+        const num1 = [10, 20, 30, 40, 50];
+        const [first, second, ...remaining] = num1;
+        console.log(first);      
+        console.log(second);     
+        console.log(remaining);  
+
+        // Explain Rest vs Spread with example
+
+        // Rest Operator --> Collect values
+        function showNames(...names) {
+              console.log(names);
+        }
+        showNames("Mani", "Ravi", "Kumar");
+        // Spread Operator --> Expand values
+        let arr = [1, 2, 3];
+        console.log(...arr);
+
+        // ------------------ Ternary Operator Tasks ------------------ 
+        // Check even or odd using ternary
+        let value = 7;
+        let result = (value % 2 === 0) ? "Even" : "Odd";
+        console.log(result);
+
+        // Find pass or fail using ternary
+        let marks = 45;
+        let Pass_or_fail = (marks >= 35) ? "Pass" : "Fail";
+        console.log(Pass_or_fail);
+
+        // Replace simple if–else with ternary
+        let age = 20;
+        console.log(age >= 18 ? "Eligible to vote" : "Not eligible to vote");
+
+        // Use nested ternary
+        let score = 78;
+        let grade = score >= 90 ? "A" :
+                    score >= 75 ? "B" :
+                    score >= 50 ? "C" : "Fail";
+        console.log(grade);
+
+        // ------------------Optional Chaining Tasks ------------------ 
+        // Access nested object safely using ?.
+        const UD = {
+            name: "Manikumar",
+            address: {
+                city: "Chennai",
+                pincode: 600001
+            }
+        };
+        console.log(UD.address?.city);     
+        console.log(UD.contact?.phone);   
+
+        // Use optional chaining on array access
+        const students = [
+                { name: "Mani", marks: 80 },
+                { name: "Ravi", marks: 75 }
+        ];
+        console.log(students[0]?.name);   
+        console.log(students[2]?.name);  
+        
+        // ------------------ Nullish Coalescing (??) Tasks ------------------ 
+        // Compare || and ?? with value 0
+        let count = 0;
+        console.log(count || 10); 
+        console.log(count ?? 10); 
+
+        // Handle empty string using ??
+        let uName = "";
+        console.log(uName || "Guest"); 
+        console.log(uName ?? "Guest"); 
+
+        // Provide default value using ??
+        let age1;
+        let userAge = age1 ?? 18;
+        console.log(userAge); 
+
+        // Combine optional chaining with ??
+        const user5 = {
+            profile: {
+                name: "Manikumar"
+            }
+        };
+        const phoneNumber = user5?.profile?.phone ?? "Not Available";
+        console.log(phoneNumber);
+
+    </script>
+</body>
+</html>
